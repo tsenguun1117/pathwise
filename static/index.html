@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathwise — Learn Like the Masters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #08080a; --surface: #121214; --surface2: #1a1a1d; --surface3: #232326;
+            --border: #2a2a2e; --text: #fafaf9; --text2: #a8a8a8; --muted: #707070;
+            --accent: #e8c872; --accent-dim: rgba(232,200,114,0.1); --success: #7ec77e;
+            --error: #e87272;
+        }
+        body { 
+            font-family: 'DM Sans', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6; 
+            min-height: 100vh;
+        }
+        .hidden { display: none !important; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Buttons */
+        .btn { 
+            font-family: inherit; font-weight: 600; border: none; border-radius: 8px; 
+            cursor: pointer; padding: 14px 28px; font-size: 14px; transition: all 0.2s; 
+            display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        }
+        .btn-primary { background: var(--accent); color: var(--bg); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(232,200,114,0.2); }
+        .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+        .btn-ghost { background: transparent; color: var(--text2); padding: 10px 16px; }
+        .btn-ghost:hover { color: var(--text); background: var(--surface); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-sm { padding: 10px 18px; font-size: 13px; }
+        .btn-lg { padding: 18px 36px; font-size: 16px; }
+        
+        /* Cards */
+        .card { 
+            background: var(--surface); border: 1px solid var(--border); 
+            border-radius: 12px; padding: 24px; transition: all 0.2s; 
+        }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); cursor: pointer; }
+        .card-highlight { background: linear-gradient(135deg, var(--surface) 0%, var(--accent-dim) 100%); border-color: var(--accent); }
+        
+        /* Inputs */
+        .input { 
+            width: 100%; padding: 16px; background: var(--surface); 
+            border: 1px solid var(--border); border-radius: 8px; 
+            color: var(--text); font-size: 15px; font-family: inherit; outline: none; 
+        }
+        .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+        .input-label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; color: var(--text2); }
+        .input-group { margin-bottom: 24px; }
+        
+        /* Badge */
+        .badge { 
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; 
+            background: var(--accent-dim); color: var(--accent); border-radius: 8px; 
+            font-size: 13px; font-weight: 500; 
+        }
+        
+        /* Progress */
+        .progress-bar { height: 8px; background: var(--surface2); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent) 0%, #f0d68a 100%); border-radius: 10px; transition: width 0.8s; }
+        
+        /* Tabs */
+        .tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+        .tab { 
+            flex: 1; padding: 12px 16px; background: transparent; border: none; border-radius: 8px; 
+            color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; 
+            font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; 
+        }
+        .tab.active { background: var(--surface2); color: var(--text); }
+        
+        /* Typography */
+        .title-xl { font-family: 'Instrument Serif', serif; font-size: clamp(40px, 8vw, 72px); font-weight: 400; line-height: 1.1; }
+        .title-lg { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 6vw, 48px); font-weight: 400; }
+        .title-md { font-family: 'Instrument Serif', serif; font-size: 24px; font-weight: 400; }
+        .title-sm { font-family: 'Instrument Serif', serif; font-size: 20px; font-weight: 400; }
+        .text-accent { color: var(--accent); }
+        .text-muted { color: var(--muted); }
+        .text-secondary { color: var(--text2); }
+        .italic { font-style: italic; }
+        .label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Layout helpers */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-1 { flex: 1; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .gap-5 { gap: 20px; }
+        .flex-wrap { flex-wrap: wrap; }
+        .grid { display: grid; }
+        .grid-auto { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        .text-center { text-align: center; }
+        .w-full { width: 100%; }
+        .min-h-screen { min-height: 100vh; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mb-12 { margin-bottom: 48px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-6 { margin-top: 24px; }
+        .mt-8 { margin-top: 32px; }
+        .py-8 { padding: 32px 0; }
+        .pb-16 { padding-bottom: 64px; }
+        
+        /* Backgrounds */
+        .bg-gradient { background: radial-gradient(ellipse at top, var(--accent-dim) 0%, transparent 40%), var(--bg); }
+        
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .animate-in { animation: fadeInUp 0.5s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse { animation: pulse 2s infinite; }
+        
+        /* Components */
+        .logo { font-family: 'Instrument Serif', serif; font-size: 24px; font-style: italic; color: var(--accent); }
+        .hero-tag { display: inline-block; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; font-size: 13px; color: var(--text2); }
+        .topic-chip { padding: 10px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; font-size: 14px; color: var(--text2); display: inline-flex; align-items: center; gap: 8px; }
+        .back-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); cursor: pointer; }
+        .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+        .num-done { background: var(--success); color: var(--bg); }
+        .num-current { background: var(--accent); color: var(--bg); }
+        .num-locked { background: var(--surface2); color: var(--muted); }
+        .journey-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--surface); border-radius: 8px; margin-bottom: 4px; }
+        .journey-item.current { background: var(--accent-dim); border: 1px solid var(--accent); }
+        .journey-item.locked { opacity: 0.4; }
+        .lib-icon { width: 48px; height: 48px; border-radius: 8px; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+        .avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-dim) 0%, var(--surface2) 100%); display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent); color: var(--accent); flex-shrink: 0; }
+        .quote-box { background: var(--bg); padding: 20px; border-radius: 8px; border-left: 3px solid var(--accent); }
+        .onboard-dot { width: 8px; height: 8px; border-radius: 4px; background: var(--surface2); transition: all 0.3s; }
+        .onboard-dot.active { width: 24px; background: var(--accent); }
+        .big-emoji { font-size: 80px; }
+        
+        /* SVG Icons inline */
+        .icon { width: 18px; height: 18px; }
+    </style>
+</head>
+<body>
+    <!-- LANDING PAGE -->
+    <div id="page-landing" class="min-h-screen bg-gradient">
+        <nav class="flex justify-between items-center py-8 container">
+            <div class="logo">Pathwise</div>
+            <button class="btn btn-ghost" onclick="showPage('login')">Sign In</button>
+        </nav>
+        <div class="flex flex-col items-center justify-center text-center" style="min-height: calc(100vh - 180px); padding: 40px 20px;">
+            <div class="animate-in" style="max-width: 700px;">
+                <div class="hero-tag mb-8">✨ Learning, redesigned from first principles</div>
+                <h1 class="title-xl mb-6">Learn like the<br><span class="text-accent italic">masters</span> did</h1>
+                <p class="text-secondary mb-12" style="max-width: 520px; margin-left: auto; margin-right: auto; font-size: 18px;">
+                    No shortcuts. No hacks. Just the proven paths that real masters followed—reconstructed for you, challenge by challenge.
+                </p>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('signup')">Start Your Journey →</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('login')">I have an account</button>
+                </div>
+            </div>
+            <div class="flex gap-3 flex-wrap justify-center mt-8">
+                <div class="topic-chip">✒️ Calligraphy</div>
+                <div class="topic-chip">🎹 Jazz Piano</div>
+                <div class="topic-chip">✏️ Drawing</div>
+                <div class="topic-chip">💻 Programming</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="page-signup" class="hidden min-h-screen flex items-center justify-center bg-gradient" style="padding: 20px;">
+        <div class="animate-in" style="width: 100%; max-width: 420px;">
+            <button class="btn btn-ghost mb-12" onclick="showPage('landing')">← Back home</button>
+            <div class="logo mb-8">Pathwise</div>
+            <h1 class="title-lg mb-3">Begin your journey</h1>
+            <p class="text-secondary mb-8">Create your account to start learning</p>
+            <div>
+                <div class="input-group">
+                    <label class="input-label">Your name</label>
+                    <input class="input" id="signup-name" placeholder="How should we call you?">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Email address</label>
+                    <input class="input" type="email" placeholder="you@example.com">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input class="input" type="password" placeholder="At least 6 characters">
+                </div>
+                <button class="btn btn-primary w-full mt-2" onclick="startOnboarding()">Create Account</button>
+            </div>
+            <p class="text-center text-muted mt-8">
+                Already learning? <span class="text-accent" style="cursor: pointer; text-decoration: underline;" onclick="showPage('login')">Sign in</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="hidden min-h-screen flex items-center justify-center bg-gradient" style="padding: 20px;">
+        <div class="animate-in" style="width: 100%; max-width: 420px;">
+            <button class="btn btn-ghost mb-12" onclick="showPage('landing')">← Back home</button>
+            <div class="logo mb-8">Pathwise</div>
+            <h1 class="title-lg mb-3">Welcome back</h1>
+            <p class="text-secondary mb-8">Continue where you left off</p>
+            <div>
+                <div class="input-group">
+                    <label class="input-label">Email address</label>
+                    <input class="input" type="email" placeholder="you@example.com">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input class="input" type="password" placeholder="Your password">
+                </div>
+                <button class="btn btn-primary w-full mt-2" onclick="login()">Sign In</button>
+            </div>
+            <p class="text-center text-muted mt-8">
+                New here? <span class="text-accent" style="cursor: pointer; text-decoration: underline;" onclick="showPage('signup')">Create an account</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div id="page-onboarding" class="hidden min-h-screen flex flex-col bg-gradient">
+        <div class="flex justify-center gap-2" style="padding: 40px 20px 20px;">
+            <div class="onboard-dot" id="onboard-dot-0"></div>
+            <div class="onboard-dot" id="onboard-dot-1"></div>
+            <div class="onboard-dot" id="onboard-dot-2"></div>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-center text-center" style="padding: 40px 20px;">
+            <div class="animate-in" style="max-width: 480px;">
+                <div class="big-emoji animate-float mb-8" id="onboard-emoji">🎯</div>
+                <h1 class="title-lg mb-4" id="onboard-title">Learn like the masters did</h1>
+                <p class="text-accent italic mb-6" style="font-size: 18px;" id="onboard-sub">Every expert was once a beginner.</p>
+            </div>
+        </div>
+        <div class="flex justify-center gap-3" style="padding: 20px 20px 40px;">
+            <button class="btn btn-ghost hidden" id="onboard-back" onclick="onboardBack()">Back</button>
+            <button class="btn btn-primary btn-lg" id="onboard-next" onclick="onboardNext()">Continue</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="hidden min-h-screen bg-gradient pb-16">
+        <div class="container">
+            <div class="flex justify-between items-center py-8">
+                <div class="logo">Pathwise</div>
+                <div class="flex gap-2">
+                    <button class="btn btn-ghost" onclick="openSettings()">⚙️ Settings</button>
+                    <button class="btn btn-ghost" onclick="showPage('landing')">Sign out</button>
+                </div>
+            </div>
+            <div class="mb-12 animate-in">
+                <p class="text-muted mb-2" id="greeting">Good morning,</p>
+                <h1 class="title-lg mb-2" id="user-name">Explorer</h1>
+                <p class="text-secondary">You're learning <span id="topic-count">1 skill</span>. Keep going!</p>
+            </div>
+            <div class="mb-12">
+                <p class="label mb-4">Continue Learning</p>
+                <div class="grid grid-auto gap-4" id="topics-container">
+                    <!-- Topics rendered here -->
+                </div>
+            </div>
+            <div>
+                <p class="label mb-4">Explore More Skills</p>
+                <div class="card">
+                    <h3 class="title-sm mb-2">What do you want to learn?</h3>
+                    <p class="text-muted mb-4" style="font-size: 14px;">Enter any skill and we'll create a master's path</p>
+                    <div class="flex gap-3 flex-wrap">
+                        <input class="input flex-1" id="new-topic-input" style="min-width: 200px;" placeholder="e.g., Watercolor painting..." onkeydown="if(event.key==='Enter')createPath()">
+                        <button class="btn btn-primary" onclick="createPath()">Create Path</button>
+                    </div>
+                    <div class="mt-6" id="prebuilt-section">
+                        <p class="label mb-3" style="font-size: 11px;">Or start with a ready path</p>
+                        <div class="flex gap-2 flex-wrap" id="prebuilt-topics">
+                            <!-- Prebuilt topics rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIC PAGE -->
+    <div id="page-topic" class="hidden min-h-screen bg-gradient pb-16">
+        <div class="container">
+            <div class="flex justify-between items-center py-8">
+                <button class="back-btn" onclick="showPage('dashboard')">←</button>
+            </div>
+            <div class="mb-8 animate-in">
+                <h1 class="title-lg mb-4" id="topic-title">Calligraphy</h1>
+                <div class="flex justify-between text-secondary mb-2" style="font-size: 13px;">
+                    <span><span id="done-count">3</span> of <span id="total-count">8</span> challenges</span>
+                    <span class="text-accent"><span id="pct">38</span>%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 38%"></div></div>
+            </div>
+            <div class="tabs mb-8">
+                <button class="tab active" id="tab-challenges" onclick="showTab('challenges')">🎯 Challenges</button>
+                <button class="tab" id="tab-library" onclick="showTab('library')">📚 Library</button>
+                <button class="tab" id="tab-pioneers" onclick="showTab('pioneers')">⭐ Pioneers</button>
+            </div>
+            
+            <!-- Challenges Tab -->
+            <div id="content-challenges" class="animate-in">
+                <div class="card card-highlight mb-8" id="current-challenge">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="dot animate-pulse"></div>
+                        <span class="label" style="font-size: 12px;">Current Challenge</span>
+                    </div>
+                    <h2 class="title-md mb-4" id="challenge-title">The Vertical Line</h2>
+                    <p class="text-secondary mb-6" style="line-height: 1.7;" id="challenge-desc">Draw 100 vertical lines. Focus only on consistency—same pressure, same speed, same length. This is meditation, not rushing.</p>
+                    <div class="quote-box mb-6">
+                        <p class="text-secondary italic" style="font-size: 14px;">💡 Every master started here. There are no shortcuts past the fundamentals.</p>
+                    </div>
+                    <div class="flex justify-between items-center flex-wrap gap-4">
+                        <button class="btn btn-primary" onclick="completeChallenge()">✓ Mark Complete</button>
+                        <span class="text-muted" id="challenge-time" style="font-size: 13px;">⏱ 30-45 minutes</span>
+                    </div>
+                </div>
+                <p class="label mb-4">Your Journey</p>
+                <div id="journey-list"></div>
+            </div>
+            
+            <!-- Library Tab -->
+            <div id="content-library" class="hidden animate-in">
+                <p class="text-secondary mb-6">Explore freely. Follow your curiosity. No locks.</p>
+                <div class="grid grid-auto gap-3" id="library-list"></div>
+            </div>
+            
+            <!-- Pioneers Tab -->
+            <div id="content-pioneers" class="hidden animate-in">
+                <p class="text-secondary mb-6">Learn how the masters walked this path before you.</p>
+                <div id="pioneers-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIBRARY SECTION -->
+    <div id="page-library-section" class="hidden min-h-screen pb-16">
+        <div class="container py-8">
+            <button class="btn btn-ghost mb-6" onclick="showPage('topic'); showTab('library')">← Back to Library</button>
+            <h1 class="title-lg mb-8" id="section-title">History of Calligraphy</h1>
+            <div class="card">
+                <div class="text-secondary" style="line-height: 1.8;" id="section-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CELEBRATION -->
+    <div id="page-celebration" class="hidden min-h-screen flex flex-col items-center justify-center bg-gradient text-center" style="padding: 20px;">
+        <div class="big-emoji mb-8">✨</div>
+        <h1 class="title-lg mb-4">Challenge Complete!</h1>
+        <p class="text-secondary" style="font-size: 18px;">You're one step closer to mastery</p>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px; display: none;">
+        <div class="card animate-in" style="max-width: 480px; width: 100%;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="title-md">Settings</h2>
+                <button class="btn btn-ghost" onclick="closeSettings()">✕</button>
+            </div>
+            
+            <div class="mb-6">
+                <label class="input-label">Grok API Key</label>
+                <input class="input" id="api-key-input" type="password" placeholder="xai-..." style="font-family: monospace;">
+                <p class="text-muted mt-2" style="font-size: 12px;">
+                    Get your key at <a href="https://console.x.ai" target="_blank" class="text-accent">console.x.ai</a>
+                </p>
+            </div>
+            
+            <div class="flex gap-3">
+                <button class="btn btn-primary" onclick="saveApiKey()">Save Key</button>
+                <button class="btn btn-secondary" onclick="closeSettings()">Cancel</button>
+            </div>
+            
+            <div id="api-key-status" class="mt-4" style="font-size: 13px;"></div>
+        </div>
+    </div>
+
+    <!-- GENERATING MODAL -->
+    <div id="generating-modal" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; padding: 20px; display: none;">
+        <div class="text-center animate-in">
+            <div class="big-emoji animate-float mb-6">🔮</div>
+            <h2 class="title-md mb-3">Creating Your Path</h2>
+            <p class="text-secondary" id="generating-status">Grok is researching how masters learned this skill...</p>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentPage = 'landing';
+        let userName = 'Explorer';
+        let onboardStep = 0;
+        
+        // User's enrolled topics
+        let userTopics = [
+            { 
+                slug: 'calligraphy', 
+                name: 'Calligraphy', 
+                completed: [1, 2, 3],
+                currentChallengeId: 4
+            }
+        ];
+        
+        let activeTopic = null; // Currently viewing topic
+        
+        // Pre-built topic data
+        const topicData = {
+            'calligraphy': {
+                name: 'Calligraphy',
+                challenges: [
+                    { id: 1, title: 'Choose Your Path', desc: 'Decide between Eastern (brush) or Western (pen) tradition. Research both, then commit to one.', time: '1 day' },
+                    { id: 2, title: 'Study Without Writing', desc: 'Find 10 examples of masterwork calligraphy. Spend 30 minutes just looking. Don\'t pick up a pen yet.', time: '30 min' },
+                    { id: 3, title: 'Know Your Tools', desc: 'Acquire your basic tools. Spend time understanding each one. How does the ink flow?', time: '1 hour' },
+                    { id: 4, title: 'The Vertical Line', desc: 'Draw 100 vertical lines. Focus only on consistency—same pressure, same speed, same length.', time: '30-45 min' },
+                    { id: 5, title: 'The Horizontal Line', desc: 'Draw 100 horizontal lines with the same focus on consistency.', time: '30-45 min' },
+                    { id: 6, title: 'Pressure Dynamics', desc: 'Practice transitioning from thin to thick within a single stroke. Create 50 varied strokes.', time: '45 min' },
+                    { id: 7, title: 'Curves and Circles', desc: 'Fill a page with O shapes of various sizes. Focus on smooth, continuous motion.', time: '30 min' },
+                    { id: 8, title: 'Connect the Strokes', desc: 'Combine horizontal, vertical, and curved strokes into simple patterns.', time: '45 min' }
+                ],
+                library: [
+                    { slug: 'history', title: 'History of Calligraphy', content: 'Calligraphy emerged independently in multiple civilizations as writing evolved from mere communication to art form.\n\nChinese calligraphy dates back over 4,000 years. The brush became the primary tool, connected to philosophy and meditation.\n\nWestern calligraphy developed from Roman inscriptions and medieval monastery scribes.' },
+                    { slug: 'tools', title: 'Tools & Materials', content: 'Eastern tools include the brush (made from animal hair), ink and inkstone, and rice paper.\n\nWestern tools include broad-edge pens, pointed pens, various inks, and smooth paper.' },
+                    { slug: 'techniques', title: 'Core Techniques', content: 'Posture: Sit upright, arm moves from shoulder, paper at comfortable angle.\n\nThe Stroke has three parts:\n• Attack - how you begin\n• Body - maintain consistent speed\n• Release - how you end' },
+                    { slug: 'masters', title: 'The Masters', content: 'Wang Xizhi practiced by a pond so often the water turned black from washing his brushes.\n\nHis lesson: Mastery comes from complete immersion.\n\nYan Zhenqing studied the masters then broke with tradition.\n\nHis lesson: Learn the rules completely before breaking them.' }
+                ],
+                pioneers: [
+                    { name: 'Wang Xizhi', era: '303-361 CE', tradition: 'Chinese', method: 'Obsessive practice, studied nature for fluidity. Legend says he practiced until his pond turned black from washing his brushes.' },
+                    { name: 'Edward Johnston', era: '1872-1944', tradition: 'Western', method: 'Revived Western calligraphy by studying medieval manuscripts directly. Believed in understanding historical forms.' },
+                    { name: 'Hermann Zapf', era: '1918-2015', tradition: 'Modern', method: 'Self-taught through obsessive analysis of letterforms. Created hundreds of typefaces.' }
+                ]
+            },
+            'jazz-piano': {
+                name: 'Jazz Piano',
+                challenges: [
+                    { id: 1, title: 'Learn Your Keyboard', desc: 'Name every note on the piano without looking. Practice until instant.', time: '1 week' },
+                    { id: 2, title: 'Major Scales', desc: 'Play all 12 major scales, hands separately. Slow and accurate.', time: '2 weeks' },
+                    { id: 3, title: 'Basic Chord Voicings', desc: 'Learn major 7th, minor 7th, and dominant 7th chords in all 12 keys.', time: '2 weeks' },
+                    { id: 4, title: 'The ii-V-I Progression', desc: 'The most important progression in jazz. Play ii-V-I in all 12 keys.', time: '2 weeks' },
+                    { id: 5, title: 'Learn One Standard by Ear', desc: 'Choose a simple standard (Autumn Leaves). Learn melody and chords by ear.', time: '1 month' },
+                    { id: 6, title: 'Transcribe a Solo', desc: 'Listen to a simple jazz piano solo. Memorize 8 bars exactly as played.', time: '2 weeks' }
+                ],
+                library: [
+                    { slug: 'history', title: 'History of Jazz Piano', content: 'Jazz piano evolved from ragtime in the early 1900s through stride, bebop, and modern styles.\n\nThe piano became central to jazz because it could play melody, harmony, and rhythm simultaneously.' },
+                    { slug: 'harmony', title: 'Jazz Harmony', content: 'Jazz harmony extends classical harmony with 7th chords, extensions (9ths, 11ths, 13ths), and alterations.\n\nThe ii-V-I progression is the foundation of jazz harmony.' },
+                    { slug: 'voicings', title: 'Chord Voicings', content: 'Voicings are how you arrange the notes of a chord.\n\nRootless voicings leave out the root, assuming the bass will play it.\n\nShell voicings use just the 3rd and 7th.' }
+                ],
+                pioneers: [
+                    { name: 'Bill Evans', era: '1929-1980', tradition: 'Modern Jazz', method: 'Deep harmonic exploration, learned standards thoroughly before improvising. Famous for introspective practice.' },
+                    { name: 'Thelonious Monk', era: '1917-1982', tradition: 'Bebop', method: 'Developed unique voice through relentless experimentation. Practiced the same phrases for hours.' },
+                    { name: 'Oscar Peterson', era: '1925-2007', tradition: 'Swing/Bebop', method: 'Rigorous classical training applied to jazz. Practiced scales and technique obsessively.' }
+                ]
+            },
+            'drawing': {
+                name: 'Drawing',
+                challenges: [
+                    { id: 1, title: 'Draw Every Day', desc: 'Commit to drawing something every day for one week. Duration doesn\'t matter. Consistency does.', time: '1 week' },
+                    { id: 2, title: 'Blind Contour Drawing', desc: 'Draw an object without looking at your paper. Train hand-eye connection.', time: '30 min' },
+                    { id: 3, title: 'Basic Shapes', desc: 'Fill a page with circles, squares, and triangles. Make them as perfect as you can freehand.', time: '1 hour' },
+                    { id: 4, title: 'Light and Shadow', desc: 'Draw a sphere with a single light source. Understand core shadow, cast shadow, reflected light.', time: '2 hours' },
+                    { id: 5, title: 'Gesture Drawing', desc: 'Do 50 gesture drawings at 30 seconds each. Capture energy, not detail.', time: '30 min' },
+                    { id: 6, title: 'Copy a Master', desc: 'Choose a drawing by a master you admire. Copy it exactly. Understand their decisions.', time: '3 hours' }
+                ],
+                library: [
+                    { slug: 'fundamentals', title: 'Fundamentals', content: 'The fundamentals of drawing are:\n\n• Line - the most basic element\n• Shape - 2D enclosed areas\n• Form - 3D shapes with volume\n• Value - light and dark\n• Space - depth and perspective' },
+                    { slug: 'materials', title: 'Materials', content: 'Start simple:\n\n• Pencils (HB, 2B, 4B for range)\n• Sketchbook or drawing paper\n• Eraser (kneaded and regular)\n\nAdd more tools as you progress.' }
+                ],
+                pioneers: [
+                    { name: 'Leonardo da Vinci', era: '1452-1519', tradition: 'Renaissance', method: 'Obsessive observation of nature. Filled notebooks with studies before finished works.' },
+                    { name: 'Andrew Loomis', era: '1892-1959', tradition: 'Illustration', method: 'Systematic approach to figure drawing. Broke complex forms into simple shapes.' },
+                    { name: 'Kim Jung Gi', era: '1975-2022', tradition: 'Contemporary', method: 'Drew from imagination through years of observation and visual memory training.' }
+                ]
+            },
+            'programming': {
+                name: 'Programming',
+                challenges: [
+                    { id: 1, title: 'Hello World', desc: 'Write a program that prints "Hello World". Run it successfully.', time: '30 min' },
+                    { id: 2, title: 'Variables and Types', desc: 'Create a program that uses at least 5 different variable types.', time: '1 hour' },
+                    { id: 3, title: 'Make a Decision', desc: 'Write a program with if/else logic. Make it do different things based on input.', time: '1 hour' },
+                    { id: 4, title: 'Loop It', desc: 'Create a program that uses loops. Print numbers 1-100, then only evens.', time: '1 hour' },
+                    { id: 5, title: 'Functions', desc: 'Write a program that defines and calls at least 3 functions.', time: '2 hours' },
+                    { id: 6, title: 'Build Something Small', desc: 'Create a simple calculator or guessing game. Finish it completely.', time: '1 day' }
+                ],
+                library: [
+                    { slug: 'basics', title: 'Programming Basics', content: 'Programming is giving instructions to a computer.\n\nCore concepts:\n• Variables - storing data\n• Logic - making decisions\n• Loops - repeating actions\n• Functions - reusable code blocks' },
+                    { slug: 'debugging', title: 'Debugging', content: 'Debugging is finding and fixing errors.\n\nStrategies:\n• Read the error message carefully\n• Check your assumptions\n• Use print statements\n• Rubber duck debugging' }
+                ],
+                pioneers: [
+                    { name: 'Donald Knuth', era: '1938-present', tradition: 'Computer Science', method: 'Deep understanding over shortcuts. Wrote "The Art of Computer Programming" to truly understand algorithms.' },
+                    { name: 'Linus Torvalds', era: '1969-present', tradition: 'Open Source', method: 'Learn by building real projects. Created Linux as a personal project to understand operating systems.' }
+                ]
+            }
+        };
+        
+        // Generate a generic topic structure for new topics
+        function generateGenericTopic(name) {
+            return {
+                name: name,
+                challenges: [
+                    { id: 1, title: 'Research the Field', desc: `Spend 1 hour researching ${name}. Who are the masters? What are the core skills?`, time: '1 hour' },
+                    { id: 2, title: 'Find Your Teachers', desc: 'Identify 3-5 people who have mastered this skill. How did they learn?', time: '2 hours' },
+                    { id: 3, title: 'Gather Your Tools', desc: 'What tools or materials do you need? Acquire the basics.', time: '1 day' },
+                    { id: 4, title: 'First Attempt', desc: 'Try the most basic exercise in this skill. Don\'t judge—just try.', time: '1 hour' },
+                    { id: 5, title: 'Daily Practice', desc: 'Commit to 15 minutes of practice daily for one week.', time: '1 week' },
+                    { id: 6, title: 'Study a Master', desc: 'Find an example of excellent work. Study it closely. What makes it great?', time: '2 hours' },
+                    { id: 7, title: 'Copy the Master', desc: 'Attempt to replicate the master\'s work exactly. Learn through imitation.', time: '3 hours' },
+                    { id: 8, title: 'Create Something Original', desc: 'Use what you\'ve learned to create something of your own.', time: '1 day' }
+                ],
+                library: [
+                    { slug: 'getting-started', title: 'Getting Started', content: `Welcome to your ${name} journey.\n\nThis path follows how masters actually learned—through observation, imitation, and gradual skill building.\n\nTake your time. There are no shortcuts to real mastery.` },
+                    { slug: 'resources', title: 'Resources', content: 'As you learn, collect resources here:\n\n• Books and guides\n• Online tutorials\n• Communities and forums\n• Tools and materials' },
+                    { slug: 'practice', title: 'Practice Methods', content: 'Effective practice principles:\n\n• Consistency over intensity\n• Focus on one thing at a time\n• Embrace struggle—it means you\'re learning\n• Review and reflect regularly' }
+                ],
+                pioneers: [
+                    { name: 'Masters to Discover', era: 'Research needed', tradition: 'Your journey', method: `As you explore ${name}, you'll discover the pioneers who shaped this field. Add them here as you learn.` }
+                ]
+            };
+        }
+        
+        // Onboarding data
+        const onboarding = [
+            { emoji: '🎯', title: 'Learn like the masters did', sub: 'Every expert was once a beginner. The difference? They followed paths that worked.' },
+            { emoji: '✨', title: 'Challenge by challenge', sub: 'No overwhelming curricula. Just one clear challenge at a time.' },
+            { emoji: '📚', title: 'Explore freely', sub: 'Curiosity is your compass. The library is always open.' }
+        ];
+        
+        // Create a new learning path
+        async function createPath() {
+            const input = document.getElementById('new-topic-input');
+            const topicName = input.value.trim();
+            
+            if (!topicName) {
+                input.focus();
+                input.style.borderColor = 'var(--accent)';
+                return;
+            }
+            
+            // Create slug from name
+            const slug = topicName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            
+            // Check if already enrolled
+            if (userTopics.find(t => t.slug === slug)) {
+                showToast('You\'re already learning this!');
+                return;
+            }
+            
+            // Check if we have pre-built data
+            if (topicData[slug]) {
+                // Use existing data
+                userTopics.push({
+                    slug: slug,
+                    name: topicData[slug].name,
+                    completed: [],
+                    currentChallengeId: 1
+                });
+                input.value = '';
+                renderDashboardTopics();
+                showToast('"' + topicData[slug].name + '" path created!');
+                return;
+            }
+            
+            // Check for API key
+            const apiKey = getApiKey();
+            
+            if (apiKey) {
+                // Generate with AI
+                showGenerating('Grok is researching how masters learned ' + topicName + '...');
+                
+                try {
+                    const pathData = await generatePathWithAI(topicName);
+                    
+                    // Store the generated data
+                    topicData[slug] = pathData;
+                    
+                    // Add to user's topics
+                    userTopics.push({
+                        slug: slug,
+                        name: pathData.name,
+                        completed: [],
+                        currentChallengeId: 1
+                    });
+                    
+                    hideGenerating();
+                    input.value = '';
+                    renderDashboardTopics();
+                    showToast('"' + pathData.name + '" path created with AI!');
+                    
+                } catch (error) {
+                    hideGenerating();
+                    console.error(error);
+                    
+                    if (error.message.includes('API key')) {
+                        showToast('Invalid API key. Check settings.');
+                    } else {
+                        // Fall back to generic template
+                        showToast('AI unavailable. Using template.');
+                        topicData[slug] = generateGenericTopic(topicName);
+                        userTopics.push({
+                            slug: slug,
+                            name: topicData[slug].name,
+                            completed: [],
+                            currentChallengeId: 1
+                        });
+                        input.value = '';
+                        renderDashboardTopics();
+                    }
+                }
+            } else {
+                // No API key - use generic template
+                topicData[slug] = generateGenericTopic(topicName);
+                
+                userTopics.push({
+                    slug: slug,
+                    name: topicData[slug].name,
+                    completed: [],
+                    currentChallengeId: 1
+                });
+                
+                input.value = '';
+                renderDashboardTopics();
+                showToast('"' + topicData[slug].name + '" created. Add API key for AI-powered paths!');
+            }
+        }
+        
+        // Add pre-built topic
+        function addPrebuiltTopic(slug) {
+            if (userTopics.find(t => t.slug === slug)) {
+                showToast('You\'re already learning this!');
+                return;
+            }
+            
+            userTopics.push({
+                slug: slug,
+                name: topicData[slug].name,
+                completed: [],
+                currentChallengeId: 1
+            });
+            
+            renderDashboardTopics();
+            showToast('"' + topicData[slug].name + '" added!');
+        }
+        
+        // Render dashboard topics
+        function renderDashboardTopics() {
+            const container = document.getElementById('topics-container');
+            const countEl = document.getElementById('topic-count');
+            
+            countEl.textContent = userTopics.length + ' skill' + (userTopics.length !== 1 ? 's' : '');
+            
+            container.innerHTML = userTopics.map(t => {
+                const data = topicData[t.slug];
+                const currentChallenge = data.challenges.find(c => c.id === t.currentChallengeId);
+                return `
+                    <div class="card card-hover" onclick="openTopic('${t.slug}')">
+                        <h3 class="title-md mb-4">${t.name}</h3>
+                        <p class="text-secondary mb-4" style="font-size: 14px;">${currentChallenge ? currentChallenge.title : 'Ready to start'}</p>
+                        <span class="text-accent" style="font-weight: 500; font-size: 14px;">Continue →</span>
+                    </div>
+                `;
+            }).join('');
+            
+            // Update prebuilt buttons
+            const prebuiltContainer = document.getElementById('prebuilt-topics');
+            const availableTopics = ['jazz-piano', 'drawing', 'programming'].filter(
+                slug => !userTopics.find(t => t.slug === slug)
+            );
+            
+            if (availableTopics.length > 0) {
+                prebuiltContainer.innerHTML = availableTopics.map(slug => 
+                    `<button class="btn btn-secondary btn-sm" onclick="addPrebuiltTopic('${slug}')">${topicData[slug].name}</button>`
+                ).join('');
+                prebuiltContainer.parentElement.style.display = 'block';
+            } else {
+                prebuiltContainer.parentElement.style.display = 'none';
+            }
+        }
+        
+        // Open a topic
+        function openTopic(slug) {
+            activeTopic = userTopics.find(t => t.slug === slug);
+            showPage('topic');
+        }
+        
+        // Simple toast notification
+        function showToast(message) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+                background: var(--accent); color: var(--bg); padding: 12px 24px;
+                border-radius: 8px; font-weight: 600; z-index: 1000;
+                animation: fadeInUp 0.3s ease-out;
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+        
+        // ============ API KEY & SETTINGS ============
+        
+        function showGenerating(status) {
+            const modal = document.getElementById('generating-modal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+            if (status) {
+                document.getElementById('generating-status').textContent = status;
+            }
+        }
+        
+        function hideGenerating() {
+            const modal = document.getElementById('generating-modal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+        
+        function openSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+            
+            // Load existing key if any
+            const savedKey = localStorage.getItem('grok_api_key');
+            if (savedKey) {
+                document.getElementById('api-key-input').value = savedKey;
+                document.getElementById('api-key-status').innerHTML = '<span class="text-accent">✓ API key saved</span>';
+            } else {
+                document.getElementById('api-key-input').value = '';
+                document.getElementById('api-key-status').innerHTML = '';
+            }
+        }
+        
+        function closeSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+        
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            
+            if (!key) {
+                document.getElementById('api-key-status').innerHTML = '<span style="color: var(--error);">Please enter a key</span>';
+                return;
+            }
+            
+            if (!key.startsWith('xai-')) {
+                document.getElementById('api-key-status').innerHTML = '<span style="color: var(--error);">Key should start with xai-</span>';
+                return;
+            }
+            
+            localStorage.setItem('grok_api_key', key);
+            document.getElementById('api-key-status').innerHTML = '<span class="text-accent">✓ API key saved!</span>';
+            
+            setTimeout(closeSettings, 1000);
+            showToast('API key saved! AI generation enabled.');
+        }
+        
+        function getApiKey() {
+            return localStorage.getItem('grok_api_key');
+        }
+        
+        // ============ AI PATH GENERATION ============
+        
+        async function generatePathWithAI(topicName) {
+            const apiKey = getApiKey();
+            
+            const prompt = `You are helping create a learning path for someone who wants to master "${topicName}".
+
+Your task: Research and design a learning path based on how REAL MASTERS actually learned this skill. Not modern shortcuts, not "hacks", not flashcard apps—the actual methods that produced genuine expertise.
+
+Think about:
+- Who are the acknowledged masters of ${topicName}? (historical and contemporary)
+- How did THEY learn? What was their training?
+- What foundations did they build first?
+- What did they practice obsessively?
+- What order did they learn things in?
+
+Design a path that:
+1. Starts with the absolute fundamentals (what every master had to learn first)
+2. Builds progressively (each challenge prepares for the next)
+3. Emphasizes DOING over passive consumption
+4. Includes studying actual masters' work
+5. Has clear, specific challenges (not vague "learn about X")
+
+Return ONLY valid JSON in this exact format (no markdown, no explanation):
+{
+  "name": "${topicName}",
+  "challenges": [
+    {
+      "id": 1,
+      "title": "Challenge title",
+      "desc": "Specific instructions. What exactly to do, how long, what to focus on.",
+      "time": "Estimated time"
+    }
+  ],
+  "library": [
+    {
+      "slug": "section-slug",
+      "title": "Section Title",
+      "content": "Detailed content with paragraphs separated by \\n\\n"
+    }
+  ],
+  "pioneers": [
+    {
+      "name": "Master's Name",
+      "era": "Years or period",
+      "tradition": "Style or school",
+      "method": "How they learned and what made them great"
+    }
+  ]
+}
+
+Requirements:
+- 8-12 challenges, progressively harder
+- 3-5 library sections covering history, techniques, philosophy, practice methods
+- 3-5 pioneers with real insights into their learning methods
+- Make challenges SPECIFIC and ACTIONABLE
+- Library content should be substantial (multiple paragraphs each)
+- Focus on depth over breadth`;
+
+            try {
+                // Call local proxy server
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        api_key: apiKey,
+                        prompt: prompt
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'API request failed');
+                }
+                
+                const content = data.content;
+                
+                // Parse JSON from response
+                const jsonMatch = content.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) {
+                    throw new Error('Could not parse AI response');
+                }
+                
+                const pathData = JSON.parse(jsonMatch[0]);
+                
+                // Validate structure
+                if (!pathData.challenges || !pathData.library || !pathData.pioneers) {
+                    throw new Error('Invalid path structure');
+                }
+                
+                return pathData;
+                
+            } catch (error) {
+                console.error('AI generation error:', error);
+                throw error;
+            }
+        }
+        
+        // Navigation
+        function showPage(page) {
+            document.querySelectorAll('[id^="page-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('page-' + page).classList.remove('hidden');
+            currentPage = page;
+            window.scrollTo(0, 0);
+            
+            if (page === 'dashboard') {
+                updateGreeting();
+                document.getElementById('user-name').textContent = userName;
+                renderDashboardTopics();
+            }
+            if (page === 'topic' && activeTopic) {
+                renderTopicPage();
+            }
+        }
+        
+        // Render the entire topic page
+        function renderTopicPage() {
+            const data = topicData[activeTopic.slug];
+            
+            // Title
+            document.getElementById('topic-title').textContent = data.name;
+            
+            // Progress
+            updateProgress();
+            
+            // Render tabs content
+            renderJourney();
+            renderLibrary();
+            renderPioneers();
+            
+            // Reset to challenges tab
+            showTab('challenges');
+        }
+        
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.querySelectorAll('[id^="content-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content-' + tab).classList.remove('hidden');
+        }
+        
+        // Auth
+        function startOnboarding() {
+            userName = document.getElementById('signup-name').value || 'Explorer';
+            onboardStep = 0;
+            updateOnboarding();
+            showPage('onboarding');
+        }
+        
+        function login() {
+            showPage('dashboard');
+        }
+        
+        // Onboarding
+        function updateOnboarding() {
+            const step = onboarding[onboardStep];
+            document.getElementById('onboard-emoji').textContent = step.emoji;
+            document.getElementById('onboard-title').textContent = step.title;
+            document.getElementById('onboard-sub').textContent = step.sub;
+            
+            document.querySelectorAll('.onboard-dot').forEach((el, i) => {
+                el.classList.toggle('active', i === onboardStep);
+            });
+            
+            document.getElementById('onboard-back').classList.toggle('hidden', onboardStep === 0);
+            document.getElementById('onboard-next').textContent = onboardStep === 2 ? 'Get Started' : 'Continue';
+        }
+        
+        function onboardNext() {
+            if (onboardStep < 2) {
+                onboardStep++;
+                updateOnboarding();
+            } else {
+                showPage('dashboard');
+            }
+        }
+        
+        function onboardBack() {
+            if (onboardStep > 0) {
+                onboardStep--;
+                updateOnboarding();
+            }
+        }
+        
+        // Dashboard
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = 'Good evening';
+            if (hour < 12) greeting = 'Good morning';
+            else if (hour < 18) greeting = 'Good afternoon';
+            document.getElementById('greeting').textContent = greeting + ',';
+        }
+        
+        // Topic
+        function updateProgress() {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            const done = activeTopic.completed.length;
+            const total = data.challenges.length;
+            const pct = Math.round((done / total) * 100);
+            
+            document.getElementById('done-count').textContent = done;
+            document.getElementById('total-count').textContent = total;
+            document.getElementById('pct').textContent = pct;
+            document.getElementById('progress-fill').style.width = pct + '%';
+            
+            const current = data.challenges.find(c => c.id === activeTopic.currentChallengeId);
+            const challengeEl = document.getElementById('current-challenge');
+            
+            if (current) {
+                document.getElementById('challenge-title').textContent = current.title;
+                document.getElementById('challenge-desc').textContent = current.desc || 'Complete this challenge to progress.';
+                const timeEl = document.getElementById('challenge-time');
+                if (current.time) {
+                    timeEl.textContent = '⏱ ' + current.time;
+                    timeEl.style.display = 'inline';
+                } else {
+                    timeEl.style.display = 'none';
+                }
+                challengeEl.classList.remove('hidden');
+            } else {
+                challengeEl.classList.add('hidden');
+            }
+        }
+        
+        function renderJourney() {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            const container = document.getElementById('journey-list');
+            
+            container.innerHTML = data.challenges.map((c, i) => {
+                const isDone = activeTopic.completed.includes(c.id);
+                const isCurrent = c.id === activeTopic.currentChallengeId;
+                const isLocked = !isDone && !isCurrent;
+                
+                let numClass = 'num-locked';
+                let numContent = i + 1;
+                if (isDone) { numClass = 'num-done'; numContent = '✓'; }
+                else if (isCurrent) { numClass = 'num-current'; }
+                else { numContent = '🔒'; }
+                
+                return `
+                    <div class="journey-item ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}">
+                        <div class="num ${numClass}">${numContent}</div>
+                        <span style="font-size: 14px; ${isCurrent ? 'font-weight: 500;' : ''}">${isLocked ? '???' : c.title}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderLibrary() {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            const container = document.getElementById('library-list');
+            
+            container.innerHTML = data.library.map(s => `
+                <div class="card card-hover" onclick="openSection('${s.slug}')">
+                    <div class="flex items-center gap-4">
+                        <div class="lib-icon">📖</div>
+                        <div>
+                            <h3 class="title-sm mb-2">${s.title}</h3>
+                            <p class="text-muted" style="font-size: 13px;">Explore →</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderPioneers() {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            const container = document.getElementById('pioneers-list');
+            
+            container.innerHTML = data.pioneers.map(p => `
+                <div class="card mb-4">
+                    <div class="flex gap-5 flex-wrap">
+                        <div class="avatar">⭐</div>
+                        <div class="flex-1" style="min-width: 200px;">
+                            <h3 class="title-sm mb-2">${p.name}</h3>
+                            <p class="text-accent mb-3" style="font-size: 13px; font-weight: 500;">${p.era}${p.tradition ? ' • ' + p.tradition : ''}</p>
+                            <p class="text-secondary" style="line-height: 1.7;">${p.method}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function openSection(slug) {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            const section = data.library.find(s => s.slug === slug);
+            
+            if (section) {
+                document.getElementById('section-title').textContent = section.title;
+                document.getElementById('section-content').innerHTML = section.content.split('\n').map(line => 
+                    line ? `<p style="margin-bottom: 16px;">${line}</p>` : '<br>'
+                ).join('');
+                showPage('library-section');
+            }
+        }
+        
+        function completeChallenge() {
+            if (!activeTopic) return;
+            
+            const data = topicData[activeTopic.slug];
+            
+            // Update completed
+            activeTopic.completed.push(activeTopic.currentChallengeId);
+            
+            // Find next challenge
+            const nextChallenge = data.challenges.find(c => !activeTopic.completed.includes(c.id));
+            activeTopic.currentChallengeId = nextChallenge ? nextChallenge.id : null;
+            
+            // Show celebration
+            showPage('celebration');
+            
+            setTimeout(() => {
+                showPage('topic');
+            }, 2000);
+        }
+        
+        // Init
+        updateGreeting();
+    </script>
+</body>
+</html>
